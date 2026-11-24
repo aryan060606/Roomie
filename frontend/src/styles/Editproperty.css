@@ -1,0 +1,274 @@
+
+.edit-property-main {
+  width: 100%;
+  min-width: 0;
+  padding: 35px 40px;
+  box-sizing: border-box;
+}
+
+.edit-back-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  border: none;
+  color: #648074;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.edit-back-button:hover {
+  color: #168957;
+}
+
+.edit-page-heading {
+  margin-bottom: 30px;
+}
+
+.edit-page-heading span {
+  color: #168957;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.edit-page-heading h1 {
+  color: #153e30;
+  font-size: 34px;
+  margin: 12px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.edit-page-heading p {
+  color: #829188;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.edit-property-form {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.edit-form-section {
+  background: white;
+  border: 1px solid #e5eee8;
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.edit-form-section h2 {
+  color: #153e30;
+  font-size: 19px;
+  margin: 0 0 25px;
+}
+
+.edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.edit-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.edit-field label {
+  color: #365d4b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-field input,
+.edit-field select,
+.edit-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce8df;
+  border-radius: 9px;
+  background: white;
+  color: #244c39;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.edit-field input:focus,
+.edit-field select:focus,
+.edit-field textarea:focus {
+  border-color: #168957;
+  box-shadow: 0 0 0 3px rgba(22, 137, 87, 0.09);
+}
+
+.edit-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.edit-field small {
+  color: #829188;
+  font-size: 12px;
+}
+
+.edit-image-preview {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.edit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-bottom: 30px;
+}
+
+.edit-form-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edit-cancel-button {
+  background: white;
+  color: #527565;
+  border: 1px solid #dce8df;
+}
+
+.edit-save-button {
+  background: #168957;
+  color: white;
+  border: none;
+}
+
+.edit-save-button:hover {
+  background: #107449;
+}
+
+.edit-loading,
+.edit-error {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #365d4b;
+  text-align: center;
+  padding: 20px;
+}
+
+.edit-error button {
+  padding: 12px 20px;
+  background: #168957;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .edit-property-main {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-property-main {
+    width: 100%;
+    padding: 25px 20px;
+  }
+
+  .edit-page-heading h1 {
+    font-size: 30px;
+  }
+
+  .edit-form-section {
+    padding: 23px;
+  }
+}
+
+@media (max-width: 600px) {
+  .edit-property-main {
+    padding: 22px 15px;
+  }
+
+  .edit-page-heading h1 {
+    font-size: 27px;
+  }
+
+  .edit-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .edit-field.full-width {
+    grid-column: auto;
+  }
+
+  .edit-form-section {
+    padding: 19px 15px;
+  }
+
+  .edit-form-section h2 {
+    font-size: 17px;
+    margin-bottom: 20px;
+  }
+
+  .edit-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .edit-form-actions button {
+    width: 100%;
+  }
+
+  .edit-image-preview {
+    max-width: 100%;
+    height: 175px;
+  }
+}
+
+@media (max-width: 375px) {
+  .edit-property-main {
+    padding: 18px 12px;
+  }
+
+  .edit-page-heading h1 {
+    font-size: 24px;
+  }
+
+  .edit-form-section {
+    padding: 16px 12px;
+  }
+
+  .edit-field input,
+  .edit-field select,
+  .edit-field textarea {
+    font-size: 13px;
+    padding: 11px;
+  }
+}

@@ -1,0 +1,383 @@
+
+.application-details-main {
+  width: 100%;
+  min-width: 0;
+  padding: 35px 40px;
+}
+
+.application-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #39865c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.application-back-btn:hover {
+  color: #205c3a;
+}
+
+.application-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+  min-width: 0;
+}
+
+.application-eyebrow {
+  color: #39865c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.application-page-header h1 {
+  color: #183b2b;
+  font-size: 29px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.application-page-header p:not(.application-eyebrow) {
+  color: #829087;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.application-status-badge {
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.application-status-badge.pending {
+  color: #b47b1e;
+  background: #fff4dc;
+}
+
+.application-status-badge.shortlisted {
+  color: #8056b5;
+  background: #f2eafa;
+}
+
+.application-status-badge.accepted {
+  color: #278454;
+  background: #e5f5eb;
+}
+
+.application-status-badge.rejected {
+  color: #c64d4d;
+  background: #ffebeb;
+}
+
+.application-profile-card {
+  background: white;
+  border: 1px solid #e8eee9;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.application-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.application-profile-image {
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e5f2e9;
+}
+
+.application-profile-info h2 {
+  color: #203d2d;
+  font-size: 21px;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.application-profile-info p {
+  color: #718078;
+  font-size: 14px;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.application-id {
+  color: #39865c;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.application-section {
+  background: white;
+  border: 1px solid #e8eee9;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.application-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf1ed;
+  margin-bottom: 20px;
+}
+
+.application-section-heading svg {
+  color: #39865c;
+  flex-shrink: 0;
+}
+
+.application-section-heading h2 {
+  color: #244331;
+  font-size: 17px;
+  margin: 0;
+}
+
+.application-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.application-information-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.application-information-item > svg {
+  color: #4c9569;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.application-information-item span {
+  color: #8a968e;
+  font-size: 12px;
+}
+
+.application-information-item p {
+  color: #294536;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.application-action-description {
+  color: #829087;
+  font-size: 13px;
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+.application-action-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.application-action-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.application-shortlist-btn {
+  background: #f2eafa;
+  color: #8056b5;
+}
+
+.application-shortlist-btn:hover {
+  background: #e8ddf5;
+}
+
+.application-accept-btn {
+  background: #39865c;
+  color: white;
+}
+
+.application-accept-btn:hover {
+  background: #286c46;
+}
+
+.application-reject-btn {
+  background: #ffeded;
+  color: #cf5555;
+}
+
+.application-reject-btn:hover {
+  background: #ffe0e0;
+}
+
+.application-not-found {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #829087;
+  padding: 30px 15px;
+}
+
+.application-not-found svg {
+  color: #39865c;
+  margin-bottom: 15px;
+}
+
+.application-not-found h2 {
+  color: #203d2d;
+  margin-bottom: 8px;
+}
+
+.application-not-found p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.application-not-found button {
+  background: #39865c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .application-details-main {
+    padding: 30px 25px;
+  }
+
+  .application-information-grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .application-details-main {
+    width: 100%;
+    padding: 25px 18px;
+  }
+
+  .application-page-header {
+    align-items: flex-start;
+  }
+
+  .application-information-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .application-action-buttons {
+    flex-direction: column;
+  }
+
+  .application-action-buttons button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .application-details-main {
+    padding: 20px 14px;
+  }
+
+  .application-page-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .application-page-header h1 {
+    font-size: 24px;
+  }
+
+  .application-profile-card,
+  .application-section {
+    padding: 18px 15px;
+  }
+
+  .application-profile-info {
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .application-profile-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .application-profile-info h2 {
+    font-size: 17px;
+  }
+
+  .application-profile-info p {
+    font-size: 12px;
+  }
+
+  .application-section-heading h2 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 375px) {
+  .application-details-main {
+    padding: 18px 12px;
+  }
+
+  .application-profile-card,
+  .application-section {
+    padding: 15px 12px;
+  }
+
+  .application-profile-info {
+    gap: 10px;
+  }
+
+  .application-profile-image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .application-page-header h1 {
+    font-size: 22px;
+  }
+
+  .application-information-item p {
+    font-size: 13px;
+  }
+}

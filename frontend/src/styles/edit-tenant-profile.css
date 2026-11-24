@@ -1,0 +1,309 @@
+
+.edit-tenant-profile-page {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  color: #183b2b;
+  min-height: 75vh;
+}
+
+.edit-tenant-profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.edit-tenant-profile-eyebrow {
+  display: inline-block;
+  color: #258653;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.edit-tenant-profile-heading h1 {
+  font-size: 32px;
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+
+.edit-tenant-profile-heading p {
+  color: #718078;
+  font-size: 15px;
+  margin: 0;
+}
+
+.edit-tenant-profile-back {
+  background: #fff;
+  border: 1px solid #dce8df;
+  color: #276b45;
+  padding: 11px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.edit-tenant-profile-back:hover {
+  background: #edf7f0;
+}
+
+.edit-tenant-profile-card {
+  background: #fff;
+  border: 1px solid #e3ece5;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(25, 65, 42, 0.05);
+}
+
+.edit-tenant-profile-section {
+  padding: 28px 32px;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.edit-tenant-profile-section h2 {
+  color: #234b35;
+  font-size: 18px;
+  font-weight: 750;
+  margin: 0 0 7px;
+}
+
+.edit-tenant-profile-section > p {
+  color: #87948b;
+  font-size: 13px;
+  margin: 0 0 23px;
+}
+
+.edit-tenant-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.edit-tenant-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+
+.edit-tenant-full-width {
+  grid-column: 1 / -1;
+}
+
+.edit-tenant-field label {
+  color: #365642;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.edit-tenant-field input,
+.edit-tenant-field select,
+.edit-tenant-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #dfe9e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #234b35;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-tenant-field input,
+.edit-tenant-field select {
+  min-height: 44px;
+}
+
+.edit-tenant-field textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.edit-tenant-field input:focus,
+.edit-tenant-field select:focus,
+.edit-tenant-field textarea:focus {
+  border-color: #31945a;
+  box-shadow: 0 0 0 3px rgba(49, 148, 90, 0.09);
+}
+
+.edit-tenant-field input::placeholder,
+.edit-tenant-field textarea::placeholder {
+  color: #a2ada5;
+}
+
+.edit-tenant-field .edit-tenant-readonly {
+  background: #f5f8f5;
+  color: #718078;
+  cursor: not-allowed;
+}
+
+.edit-tenant-error {
+  color: #d14343;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.edit-tenant-character-count {
+  align-self: flex-end;
+  color: #89968e;
+  font-size: 11px;
+}
+
+.edit-tenant-success,
+.edit-tenant-form-error {
+  margin: 22px 32px 0;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.edit-tenant-success {
+  background: #edf7f0;
+  border: 1px solid #d5eadb;
+  color: #287348;
+}
+
+.edit-tenant-form-error {
+  background: #fff2f2;
+  border: 1px solid #f0d0d0;
+  color: #bd3737;
+}
+
+.edit-tenant-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 32px;
+  background: #fcfefc;
+}
+
+.edit-tenant-cancel-btn {
+  color: #557361;
+  background: #fff;
+  border: 1px solid #dce8df;
+  padding: 11px 20px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.edit-tenant-cancel-btn:hover {
+  background: #f3f8f4;
+}
+
+.edit-tenant-save-btn {
+  color: #fff;
+  background: #27834d;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.edit-tenant-save-btn:hover {
+  background: #1d6c3e;
+}
+
+.edit-tenant-save-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.edit-tenant-state {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #557361;
+  text-align: center;
+}
+
+.edit-tenant-state-error {
+  color: #bd3737;
+}
+
+.edit-tenant-state-error .edit-tenant-save-btn {
+  color: #fff;
+}
+
+.edit-tenant-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #dce8df;
+  border-top-color: #27834d;
+  border-radius: 50%;
+  animation: edit-tenant-spin 0.8s linear infinite;
+}
+
+@keyframes edit-tenant-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-tenant-profile-page {
+    padding: 28px 16px 40px;
+  }
+
+  .edit-tenant-profile-heading h1 {
+    font-size: 26px;
+  }
+
+  .edit-tenant-profile-section {
+    padding: 24px 20px;
+  }
+
+  .edit-tenant-profile-actions {
+    padding: 18px 20px;
+  }
+
+  .edit-tenant-success,
+  .edit-tenant-form-error {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .edit-tenant-profile-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .edit-tenant-profile-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .edit-tenant-full-width {
+    grid-column: auto;
+  }
+
+  .edit-tenant-profile-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .edit-tenant-cancel-btn,
+  .edit-tenant-save-btn {
+    text-align: center;
+  }
+}

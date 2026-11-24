@@ -1,0 +1,293 @@
+
+.admin-profile-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.admin-profile-main {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.admin-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.admin-profile-header h1 {
+  font-size: 28px;
+  color: #203b2c;
+  margin: 0 0 8px;
+}
+
+.admin-profile-header p {
+  color: #78857c;
+  font-size: 14px;
+  margin: 0;
+}
+
+.profile-edit-btn,
+.profile-save-btn,
+.profile-cancel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-edit-btn,
+.profile-save-btn {
+  background: #286b46;
+  color: white;
+}
+
+.profile-cancel-btn {
+  background: #e9eeea;
+  color: #34483a;
+}
+
+.profile-action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-profile-card {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-profile-banner {
+  height: 150px;
+  background: linear-gradient(120deg, #245b3c, #78a989);
+}
+
+.admin-profile-info {
+  text-align: center;
+  padding: 0 20px 30px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.admin-profile-avatar {
+  width: 90px;
+  height: 90px;
+  min-width: 90px;
+  border-radius: 50%;
+  background: #e5f0e8;
+  color: #286b46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -45px auto 15px;
+  border: 5px solid white;
+  box-sizing: border-box;
+}
+
+.admin-profile-info h2 {
+  color: #263b2e;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.admin-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e7f3e9;
+  color: #286b46;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-profile-info p {
+  color: #7b877e;
+  font-size: 14px;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-profile-details {
+  padding: 30px;
+}
+
+.admin-profile-details h3 {
+  color: #263b2e;
+  font-size: 19px;
+  margin: 0 0 25px;
+}
+
+.profile-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.profile-detail-item {
+  min-width: 0;
+}
+
+.profile-detail-item label {
+  display: block;
+  color: #829087;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.profile-detail-item > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #286b46;
+  min-height: 35px;
+  min-width: 0;
+}
+
+.profile-detail-item span {
+  color: #34483a;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.profile-detail-item input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid #dce5de;
+  border-radius: 7px;
+  outline: none;
+  color: #34483a;
+  font-size: 14px;
+}
+
+.profile-detail-item input:focus {
+  border-color: #286b46;
+}
+
+@media (max-width: 1100px) {
+  .profile-details-grid {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-profile-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .admin-profile-header h1 {
+    font-size: 25px;
+  }
+
+  .profile-details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .admin-profile-details {
+    padding: 24px 20px;
+  }
+
+  .admin-profile-banner {
+    height: 125px;
+  }
+
+  .admin-profile-info {
+    padding-bottom: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-profile-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-profile-header p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .profile-action-buttons {
+    width: 100%;
+  }
+
+  .profile-edit-btn,
+  .profile-save-btn,
+  .profile-cancel-btn {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .admin-profile-banner {
+    height: 105px;
+  }
+
+  .admin-profile-avatar {
+    width: 78px;
+    height: 78px;
+    min-width: 78px;
+    margin-top: -39px;
+  }
+
+  .admin-profile-info h2 {
+    font-size: 19px;
+  }
+
+  .admin-profile-info p {
+    font-size: 13px;
+  }
+
+  .admin-profile-details {
+    padding: 20px 16px;
+  }
+
+  .admin-profile-details h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  .admin-profile-header h1 {
+    font-size: 21px;
+  }
+
+  .profile-action-buttons {
+    gap: 8px;
+  }
+
+  .profile-edit-btn,
+  .profile-save-btn,
+  .profile-cancel-btn {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .admin-profile-details {
+    padding: 18px 13px;
+  }
+
+  .profile-detail-item span {
+    font-size: 13px;
+  }
+}
