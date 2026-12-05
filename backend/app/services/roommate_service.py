@@ -50,6 +50,184 @@ def serialize_roommate_profile(profile, user):
     }
 
 
+def normalize_preference(value):
+    if value is None:
+        return None
+
+    normalized = " ".join(str(value).strip().lower().split())
+
+    if not normalized:
+        return None
+
+    aliases = {
+        "non vegetarian": "non-vegetarian",
+        "non veg": "non-vegetarian",
+        "non-veg": "non-vegetarian",
+        "vegetarian": "vegetarian",
+        "non smoker": "non-smoker",
+        "non-smoker": "non-smoker",
+        "doesnt matter": "no preference",
+        "doesn't matter": "no preference",
+        "any": "no preference",
+        "flexible": "flexible"
+    }
+
+    return aliases.get(normalized, normalized)
+
+
+def compare_preference(first, second, allow_no_preference=False):
+    first_value = normalize_preference(first)
+    second_value = normalize_preference(second)
+
+    if first_value is None or second_value is None:
+        return None
+
+    if allow_no_preference:
+        if first_value in ("no preference", "flexible"):
+            return 1.0
+
+        if second_value in ("no preference", "flexible"):
+            return 1.0
+
+    return 1.0 if first_value == second_value else 0.0
+
+
+def compare_budget(first, second):
+    if first is None or second is None:
+        return None
+
+    try:
+        first_value = Decimal(str(first))
+        second_value = Decimal(str(second))
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+
+    if not first_value.is_finite() or not second_value.is_finite():
+        return None
+
+    if first_value < 0 or second_value < 0:
+        return None
+
+    highest = max(first_value, second_value)
+
+    if highest == 0:
+        return 1.0
+
+    difference = abs(first_value - second_value)
+    similarity = Decimal("1") - (difference / highest)
+
+    return float(max(Decimal("0"), similarity))
+
+
+def compare_interests(first, second):
+    if not isinstance(first, list) or not isinstance(second, list):
+        return None
+
+    first_interests = {
+        normalize_preference(item)
+        for item in first
+        if normalize_preference(item)
+    }
+
+    second_interests = {
+        normalize_preference(item)
+        for item in second
+        if normalize_preference(item)
+    }
+
+    if not first_interests or not second_interests:
+        return None
+
+    intersection = first_interests.intersection(second_interests)
+    union = first_interests.union(second_interests)
+
+    return len(intersection) / len(union)
+
+
+def calculate_compatibility_score(current_profile, candidate_profile):
+    if not current_profile or not candidate_profile:
+        return None
+
+    comparisons = [
+        (
+            20,
+            compare_preference(
+                current_profile.lifestyle,
+                candidate_profile.lifestyle
+            )
+        ),
+        (
+            15,
+            compare_preference(
+                current_profile.food_preference,
+                candidate_profile.food_preference,
+                allow_no_preference=True
+            )
+        ),
+        (
+            15,
+            compare_preference(
+                current_profile.smoking_preference,
+                candidate_profile.smoking_preference,
+                allow_no_preference=True
+            )
+        ),
+        (
+            15,
+            compare_preference(
+                current_profile.preferred_environment,
+                candidate_profile.preferred_environment
+            )
+        ),
+        (
+            15,
+            compare_budget(
+                current_profile.monthly_budget,
+                candidate_profile.monthly_budget
+            )
+        ),
+        (
+            10,
+            compare_preference(
+                current_profile.location,
+                candidate_profile.location
+            )
+        ),
+        (
+            5,
+            compare_preference(
+                current_profile.move_in_preference,
+                candidate_profile.move_in_preference,
+                allow_no_preference=True
+            )
+        ),
+        (
+            5,
+            compare_interests(
+                current_profile.interests,
+                candidate_profile.interests
+            )
+        )
+    ]
+
+    available_weight = sum(
+        weight
+        for weight, score in comparisons
+        if score is not None
+    )
+
+    if available_weight == 0:
+        return None
+
+    weighted_score = sum(
+        weight * score
+        for weight, score in comparisons
+        if score is not None
+    )
+
+    return round((weighted_score / available_weight) * 100)
+
+
 def browse_roommates(user_id, filters=None):
     user, error, status_code = validate_tenant(user_id)
 
@@ -226,10 +404,29 @@ def browse_roommates(user_id, filters=None):
             .all()
         )
 
-        roommates = [
-            serialize_roommate_profile(profile, roommate_user)
-            for profile, roommate_user in results
-        ]
+        current_profile = RoommateProfile.query.filter_by(
+            user_id=user.id
+        ).first()
+
+        roommates = []
+
+        for profile, roommate_user in results:
+            roommate_data = serialize_roommate_profile(
+                profile,
+                roommate_user
+            )
+
+            compatibility_score = calculate_compatibility_score(
+                current_profile,
+                profile
+            )
+
+            roommate_data["compatibility_score"] = compatibility_score
+            roommate_data["compatibility_available"] = (
+                compatibility_score is not None
+            )
+
+            roommates.append(roommate_data)
 
         return {
             "success": True,
@@ -277,9 +474,28 @@ def get_roommate_details(user_id, roommate_id):
 
     profile, roommate_user = result
 
+    roommate_data = serialize_roommate_profile(
+        profile,
+        roommate_user
+    )
+
+    current_profile = RoommateProfile.query.filter_by(
+        user_id=user.id
+    ).first()
+
+    compatibility_score = calculate_compatibility_score(
+        current_profile,
+        profile
+    )
+
+    roommate_data["compatibility_score"] = compatibility_score
+    roommate_data["compatibility_available"] = (
+        compatibility_score is not None
+    )
+
     return {
         "success": True,
-        "roommate": serialize_roommate_profile(profile, roommate_user)
+        "roommate": roommate_data
     }, 200
 
 
