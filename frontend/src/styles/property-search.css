@@ -572,3 +572,70 @@
     padding: 0 9px;
   }
 }
+
+.property-search-page .property-results-grid {
+  align-items: stretch;
+}
+
+.property-search-page .property-card {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.property-search-page .property-card-image {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  min-height: 190px;
+  max-height: 190px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.property-search-page .property-card-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.property-search-page .property-card-image-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.property-search-page .property-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.property-search-page .property-card-content h3 {
+  overflow-wrap: anywhere;
+}
+
+.property-search-page .property-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.property-search-page .property-card-title-link:hover {
+  color: #198754;
+}
+
+.property-search-page .property-card-footer {
+  margin-top: auto;
+}
+
+@media (max-width: 650px) {
+  .property-search-page .property-card-image {
+    height: 190px;
+    min-height: 190px;
+    max-height: 190px;
+  }
+}

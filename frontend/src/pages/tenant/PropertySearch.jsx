@@ -431,15 +431,22 @@ const getPropertyImage = (image) => {
                     className="property-card"
                     key={property.id}
                   >
-                    <div className="property-card-image">
-  <img
-    src={getPropertyImage(property.primary_image)}
-    alt={property.title || "Property"}
-    onError={(event) => {
-      event.currentTarget.onerror = null;
-      event.currentTarget.src = fallbackImage;
-    }}
-  />
+                   
+<div className="property-card-image">
+  <Link
+    to={`/tenant/properties/${property.id}`}
+    className="property-card-image-link"
+    aria-label={`View ${property.title || "property"} details`}
+  >
+    <img
+      src={getPropertyImage(property.primary_image)}
+      alt={property.title || "Property"}
+      onError={(event) => {
+        event.currentTarget.onerror = null;
+        event.currentTarget.src = fallbackImage;
+      }}
+    />
+  </Link>
 
   <span className="property-listing-label">
     Verified Listing
@@ -466,12 +473,20 @@ const getPropertyImage = (image) => {
   </button>
 </div>
 
+
                     <div className="property-card-content">
                       <div className="property-card-type">
                         {property.property_type}
                       </div>
 
-                      <h3>{property.title}</h3>
+                      <h3>
+  <Link
+    to={`/tenant/properties/${property.id}`}
+    className="property-card-title-link"
+  >
+    {property.title}
+  </Link>
+</h3>
 
                       <p className="property-card-location">
                         <MapPin size={16} />

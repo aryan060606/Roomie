@@ -14,8 +14,17 @@ function EditTenantProfile() {
     budget_min: "",
     budget_max: "",
     move_in_date: "",
-    bio: ""
+    bio: "",
+    roommate_age: "",
+    course: "",
+    preferred_environment: "",
+    lifestyle: "",
+    move_in_preference: "",
+    smoking_preference: "",
+    food_preference: "",
+    interests: ""
   });
+  const [roommateProfileExists, setRoommateProfileExists] = useState(false);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -32,6 +41,18 @@ function EditTenantProfile() {
       const { user: userData, profile } = response.data;
 
       setUser(userData);
+      let roommateProfile = null;
+
+      try {
+        const roommateResponse = await api.get("/api/profile/roommate");
+        roommateProfile = roommateResponse.data?.profile || null;
+      } catch (roommateError) {
+        if (roommateError.response?.status !== 404) {
+          throw roommateError;
+        }
+      }
+
+      setRoommateProfileExists(Boolean(roommateProfile));
       setFormData({
         phone: profile.phone || "",
         gender: profile.gender || "",
@@ -40,7 +61,17 @@ function EditTenantProfile() {
         budget_min: profile.budget_min ?? "",
         budget_max: profile.budget_max ?? "",
         move_in_date: profile.move_in_date || "",
-        bio: profile.bio || ""
+        bio: profile.bio || "",
+        roommate_age: roommateProfile?.age ?? "",
+        course: roommateProfile?.course || "",
+        preferred_environment: roommateProfile?.preferred_environment || "",
+        lifestyle: roommateProfile?.lifestyle || "",
+        move_in_preference: roommateProfile?.move_in_preference || "",
+        smoking_preference: roommateProfile?.smoking_preference || "",
+        food_preference: roommateProfile?.food_preference || "",
+        interests: Array.isArray(roommateProfile?.interests)
+          ? roommateProfile.interests.join(", ")
+          : ""
       });
     } catch (error) {
       setLoadError(
@@ -110,6 +141,23 @@ function EditTenantProfile() {
       newErrors.bio = "Introduction cannot exceed 5000 characters.";
     }
 
+    if (
+      formData.roommate_age !== "" &&
+      (!Number.isInteger(Number(formData.roommate_age)) ||
+        Number(formData.roommate_age) < 18 ||
+        Number(formData.roommate_age) > 100)
+    ) {
+      newErrors.roommate_age = "Age must be between 18 and 100.";
+    }
+
+    if (formData.course.length > 150) {
+      newErrors.course = "Course cannot exceed 150 characters.";
+    }
+
+    if (formData.preferred_environment.length > 150) {
+      newErrors.preferred_environment = "Preferred environment cannot exceed 150 characters.";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -136,10 +184,47 @@ function EditTenantProfile() {
       bio: formData.bio.trim() || null
     };
 
+    const roommatePayload = {
+      age: formData.roommate_age === "" ? null : Number(formData.roommate_age),
+      location: formData.preferred_location.trim() || null,
+      occupation: formData.occupation.trim() || null,
+      course: formData.course.trim() || null,
+      monthly_budget:
+        formData.budget_max !== ""
+          ? Number(formData.budget_max)
+          : formData.budget_min !== ""
+            ? Number(formData.budget_min)
+            : null,
+      bio: formData.bio.trim() || null,
+      preferred_environment: formData.preferred_environment.trim() || null,
+      lifestyle: formData.lifestyle || null,
+      move_in_preference: formData.move_in_preference || null,
+      smoking_preference: formData.smoking_preference || null,
+      food_preference: formData.food_preference || null,
+      interests: formData.interests.trim()
+        ? [...new Set(formData.interests.split(",").map((item) => item.trim()).filter(Boolean))]
+        : []
+    };
+
     setSaving(true);
 
     try {
-      const response = await api.put("/api/profile/", payload);
+      await api.put("/api/profile/", payload);
+
+      try {
+        if (roommateProfileExists) {
+          await api.put("/api/profile/roommate", roommatePayload);
+        } else {
+          await api.post("/api/profile/roommate", roommatePayload);
+          setRoommateProfileExists(true);
+        }
+      } catch (roommateError) {
+        setSaveError(
+          `Your personal profile was saved, but roommate preferences could not be saved. ${roommateError.response?.data?.message || "Please try again."}`
+        );
+        return;
+      }
+
       setSaved(true);
       setSaveError("");
     } catch (error) {
@@ -336,6 +421,111 @@ function EditTenantProfile() {
                 type="date"
                 value={formData.move_in_date}
                 onChange={handleChange}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="edit-tenant-profile-section">
+          <h2>Roommate Preferences</h2>
+          <p>Tell potential roommates about your lifestyle and the environment you prefer.</p>
+
+          <div className="edit-tenant-profile-grid">
+            <div className="edit-tenant-field">
+              <label htmlFor="roommate_age">Age</label>
+              <input
+                id="roommate_age"
+                name="roommate_age"
+                type="number"
+                min="18"
+                max="100"
+                value={formData.roommate_age}
+                onChange={handleChange}
+                placeholder="Enter your age"
+              />
+              {errors.roommate_age && <span className="edit-tenant-error">{errors.roommate_age}</span>}
+            </div>
+
+            <div className="edit-tenant-field">
+              <label htmlFor="course">Course / Field of Study</label>
+              <input
+                id="course"
+                name="course"
+                value={formData.course}
+                onChange={handleChange}
+                maxLength="150"
+                placeholder="e.g. Computer Science"
+              />
+              {errors.course && <span className="edit-tenant-error">{errors.course}</span>}
+            </div>
+
+            <div className="edit-tenant-field">
+              <label htmlFor="preferred_environment">Preferred Environment</label>
+              <select
+                id="preferred_environment"
+                name="preferred_environment"
+                value={formData.preferred_environment}
+                onChange={handleChange}
+              >
+                <option value="">Select preferred environment</option>
+                <option value="Quiet and peaceful">Quiet and peaceful</option>
+                <option value="Social and friendly">Social and friendly</option>
+                <option value="Balanced">Balanced</option>
+                <option value="Study focused">Study focused</option>
+              </select>
+            </div>
+
+            <div className="edit-tenant-field">
+              <label htmlFor="lifestyle">Lifestyle</label>
+              <select id="lifestyle" name="lifestyle" value={formData.lifestyle} onChange={handleChange}>
+                <option value="">Select lifestyle</option>
+                <option value="Early Bird">Early Bird</option>
+                <option value="Night Owl">Night Owl</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+
+            <div className="edit-tenant-field">
+              <label htmlFor="move_in_preference">Move-in Preference</label>
+              <select id="move_in_preference" name="move_in_preference" value={formData.move_in_preference} onChange={handleChange}>
+                <option value="">Select move-in preference</option>
+                <option value="Immediately">Immediately</option>
+                <option value="Within 1 month">Within 1 month</option>
+                <option value="Within 2-3 months">Within 2-3 months</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+
+            <div className="edit-tenant-field">
+              <label htmlFor="smoking_preference">Smoking Preference</label>
+              <select id="smoking_preference" name="smoking_preference" value={formData.smoking_preference} onChange={handleChange}>
+                <option value="">Select smoking preference</option>
+                <option value="Non-smoker">Non-smoker</option>
+                <option value="Smoker">Smoker</option>
+                <option value="No preference">No preference</option>
+              </select>
+            </div>
+
+            <div className="edit-tenant-field">
+              <label htmlFor="food_preference">Food Preference</label>
+              <select id="food_preference" name="food_preference" value={formData.food_preference} onChange={handleChange}>
+                <option value="">Select food preference</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Non-vegetarian">Non-vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Eggetarian">Eggetarian</option>
+                <option value="No preference">No preference</option>
+              </select>
+            </div>
+
+            <div className="edit-tenant-field edit-tenant-full-width">
+              <label htmlFor="interests">Interests</label>
+              <input
+                id="interests"
+                name="interests"
+                value={formData.interests}
+                onChange={handleChange}
+                placeholder="e.g. Reading, music, travelling (separate with commas)"
               />
             </div>
           </div>

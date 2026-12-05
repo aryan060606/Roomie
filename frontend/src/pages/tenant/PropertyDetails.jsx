@@ -224,6 +224,29 @@ function PropertyDetails() {
       : "Not specified";
   };
 
+const getPropertyImage = (image) => {
+  const imageUrl =
+    typeof image === "string"
+      ? image
+      : image?.image_url;
+
+  if (!imageUrl) return null;
+
+  if (
+    imageUrl.startsWith("http://") ||
+    imageUrl.startsWith("https://") ||
+    imageUrl.startsWith("data:")
+  ) {
+    return imageUrl;
+  }
+
+  const baseUrl = (
+    import.meta.env.VITE_API_BASE_URL || ""
+  ).replace(/\/+$/, "");
+
+  return `${baseUrl}/${imageUrl.replace(/^\/+/, "")}`;
+};
+
   const formatDate = (value) => {
     if (!value) return "Not specified";
 
@@ -338,7 +361,7 @@ function PropertyDetails() {
           <div className="property-main-image">
             {galleryImages[0] ? (
               <img
-                src={galleryImages[0].image_url}
+                src={getPropertyImage(galleryImages[0])}
                 alt={property.title}
               />
             ) : (
@@ -357,7 +380,7 @@ function PropertyDetails() {
                 <div key={index}>
                   {image ? (
                     <img
-                      src={image.image_url}
+                      src={getPropertyImage(image)}
                       alt={`${property.title} ${index + 1}`}
                     />
                   ) : (

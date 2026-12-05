@@ -12,7 +12,8 @@ import {
   Home,
   CalendarDays,
   CheckCircle,
-  User
+  User,
+  Flag
 } from "lucide-react";
 import { api } from "../../services/api";
 import "../../styles/roommate-profile.css";
